@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff4e8a,#ff9a9e,#ff6ec7,#ffc3a0);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+    overflow:hidden;
+    color:white;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* FIRST PAGE CARD */
+
+.container{
+    text-align:center;
+    padding:60px 50px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    box-shadow:0 25px 60px rgba(0,0,0,0.3);
+    max-width:600px;
+    animation:fade 1.5s ease;
+}
+
+h1{
+    font-size:2.6rem;
+    margin-bottom:18px;
+}
+
+.love-text{
+    font-size:1.05rem;
+    line-height:1.7;
+    margin-bottom:25px;
+    opacity:0.95;
+}
+
+.typing{
+    font-size:1.05rem;
+    height:26px;
+    margin-bottom:30px;
+    opacity:0.9;
+}
+
+/* BUTTONS */
+
+.buttons{
+    position:relative;
+}
+
+button{
+    padding:14px 35px;
+    font-size:17px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+.yes{
+    background:white;
+    color:#ff4e8a;
+    font-weight:600;
+}
+
+.yes:hover{
+    transform:scale(1.1);
+}
+
+.no{
+    background:transparent;
+    border:2px solid white;
+    color:white;
+    position:absolute;
+}
+
+/* HEARTS */
+
+.heart{
+    position:absolute;
+    font-size:18px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-100vh);}
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+
+<div class="container">
+
+    <h1>Will You Be My Valentine? 💌</h1>
+
+    <div class="love-text">
+        I don’t have big speeches or dramatic lines…<br>
+        I just know that life feels lighter when you’re around.<br><br>
+
+        You’ve become my favorite part of normal days —<br>
+        and I’d honestly like more of those… with you ❤️
+    </div>
+
+    <div class="typing" id="typing"></div>
+
+    <div class="buttons">
+        <button class="yes" onclick="sayYes()">Yes ❤️</button>
+        <button class="no" onmouseover="moveNo()">No 😌</button>
+    </div>
+
+</div>
+
+<script>
+
+/* Typing Lines */
+
+const lines = [
+ "You make ordinary moments feel special.",
+ "I like who I am when I’m with you.",
+ "Somehow… you just feel right.",
+ "So… what do you say? ❤️"
+];
+
+let lineIndex = 0;
+let charIndex = 0;
+
+function typeEffect(){
+    if(charIndex < lines[lineIndex].length){
+        document.getElementById("typing").innerHTML +=
+        lines[lineIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(typeEffect,45);
+    } else {
+        setTimeout(()=>{
+            document.getElementById("typing").innerHTML="";
+            charIndex=0;
+            lineIndex=(lineIndex+1)%lines.length;
+            typeEffect();
+        },2000);
+    }
+}
+typeEffect();
+
+/* YES PAGE — YOUR CUSTOM LINE ADDED */
+
+function sayYes(){
+document.body.innerHTML = `
+
+<div style="
+height:100vh;
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff4e8a,#ff9a9e,#ff6ec7,#ffc3a0);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+font-family:Poppins;
+color:white;
+text-align:center;
+padding:20px;
+">
+
+<div style="
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(20px);
+padding:70px 60px;
+border-radius:30px;
+box-shadow:0 25px 60px rgba(0,0,0,0.3);
+max-width:650px;
+">
+
+<h1 style="font-size:2.8rem; margin-bottom:20px;">
+I loveee uuu moreeeee ❤️
+</h1>
+
+<p style="line-height:1.8; font-size:1.1rem; opacity:0.95;">
+You just made my day brighter…<br>
+just like your smile ✨
+</p>
+
+</div>
+</div>
+`;
+}
+
+/* Moving NO */
+
+function moveNo(){
+    let btn=document.querySelector(".no");
+    let x=Math.random()*400-200;
+    let y=Math.random()*200-100;
+    btn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+/* Floating Hearts */
+
+function heart(){
+    let h=document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,500);
+
+</script>
+
+</body>
+</html>
+
+
+
